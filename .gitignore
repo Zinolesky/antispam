@@ -67,3 +67,7 @@ htmlcov/
 .DS_Store
 Thumbs.db
 AGENTS.md
+
+# Local Android SDK config
+local.properties
+mobile/android/local.properties
