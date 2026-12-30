@@ -1,5 +1,7 @@
 # HushLine — Cross-Platform Call Screening Solution
 
+**Live Legal & Telemetry Portal:** [https://antispam-docs.vercel.app](https://antispam-docs.vercel.app)
+
 A production-grade spam call detection and blocking platform.
 
 ```
@@ -8,6 +10,8 @@ antispam/
 ├── backend/
 │   ├── fastapi/      # Python — Auth, Reports, Admin Dashboard
 │   └── go-sync/      # Go — High-throughput delta sync & sub-ms lookups
+├── design/           # UI design references
+├── docs/             # Static legal & telemetry portal (Vercel / GitHub Pages)
 ├── infra/            # Docker Compose, Nginx, DB migrations
 └── shared/           # OpenAPI spec (source of truth)
 ```
@@ -70,7 +74,7 @@ User reports spam ──▶ FastAPI /reports ──▶ aggregator ──▶ spam
 | **CI** | `.github/workflows/ci.yml` | Push & PR (`main`, `develop`) | FastAPI lint/migrations/pytest, Go Sync `go vet` & race tests, OpenAPI 3.1 validation, Mobile TS/ESLint/Jest checks, and full Docker Compose E2E smoke test |
 | **CD — Backend** | `.github/workflows/cd-backend.yml` | Push (`main`), tags (`v*.*.*`), manual | Builds & pushes `antispam-fastapi` and `antispam-go-sync` images to GHCR (`ghcr.io`), with optional SSH production deployment |
 | **CD — Android** | `.github/workflows/cd-mobile-android.yml` | Push (`main`), tags (`v*.*.*`), manual | Builds Android Release APK & Google Play App Bundle (`.aab`), uploads artifacts, and publishes GitHub Releases on version tags |
-| **CD — Legal Portal** | `.github/workflows/pages.yml` | Push (`main` `docs/**`), manual | Deploys `docs/` (Privacy Policy, Terms of Service, Account Deletion portal) to GitHub Pages |
+| **CD — Legal Portal** | `.github/workflows/pages.yml` | Push (`main` `docs/**`), manual | Deploys `docs/` (Privacy Policy, Terms of Service, Account Deletion portal) to GitHub Pages (also hosted on Vercel at `antispam-docs.vercel.app`) |
 | **Dependabot** | `.github/dependabot.yml` | Weekly schedule | Automated dependency updates for GitHub Actions, pip, Go modules, npm, Gradle, and Docker |
 
 ### Optional Repository Secrets & Variables
