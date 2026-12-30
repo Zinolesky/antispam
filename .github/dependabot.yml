@@ -4,33 +4,75 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      github-actions-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "pip"
     directory: "/backend/fastapi"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      fastapi-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "gomod"
     directory: "/backend/go-sync"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      go-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "npm"
     directory: "/mobile"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      mobile-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "gradle"
     directory: "/mobile/android"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      gradle-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "docker"
     directory: "/backend/fastapi"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      fastapi-docker-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "docker"
     directory: "/backend/go-sync"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 3
+    groups:
+      go-docker-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
